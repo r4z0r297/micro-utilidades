@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%2334d399%22><path d=%22M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-<script async src="https://pagead2.googlesyndication.com/pagead/js?id=ca-pub-8287913649516375" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8287913649516375" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AppQuickUtils","url":"https://appquickutils.com/","description":"Herramientas online gratuitas para resolver tareas concretas."}</script>
 <style>
 :root{--bg:#070d17;--panel:#0c1522;--panel2:#101c2b;--line:#1d3044;--text:#f5f7fa;--muted:#91a1b4;--green:#34d399;--cyan:#22d3ee;--max:1680px}
@@ -154,8 +154,8 @@
 <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href=""><span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span><span><span class="brand-name">AppQuick<span>Utils</span></span><span class="brand-sub">Herramientas online</span></span></a><p>Herramientas online prácticas y guías para resolver tareas de texto, programación, redes, archivos, cálculos y productividad.</p></div><div><h3>En la web</h3><a href="herramientas/">Todas las herramientas</a><a href="guias/">Guías prácticas</a><a href="herramientas/?cat=redes">Redes · FP</a></div><div><h3>Información</h3><a href="sobre-appquickutils/">Sobre nosotros</a><a href="privacidad/">Privacidad</a><a href="cookies/">Cookies</a><a href="terminos/">Términos</a></div></div><div class="wrap bottom">© 2026 AppQuickUtils</div></footer>
 <script>
 const btn=document.getElementById('menuBtn'),mobile=document.getElementById('mobileMenu');
-btn.addEventListener('click',()=>{const open=mobile.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
-document.getElementById('homeSearch').addEventListener('submit',e=>{e.preventDefault();const q=e.currentTarget.q.value.trim();location.href='herramientas/'+(q?'?q='+encodeURIComponent(q):'');});
+if(btn&&mobile)btn.addEventListener('click',()=>{const open=mobile.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
+document.getElementById('homeSearch')?.addEventListener('submit',e=>{e.preventDefault();const q=e.currentTarget.q.value.trim();location.href='herramientas/'+(q?'?q='+encodeURIComponent(q):'');});
 </script>
 
 <script src="assets/mobile-nav-unified-v25.js"></script></body></html>
