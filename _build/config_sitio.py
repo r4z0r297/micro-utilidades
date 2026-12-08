@@ -1,0 +1,15 @@
+# Datos del sitio para los textos legales, el contacto y la autoría.
+# Después de cambiarlos: py _build/confianza.py
+SITE = dict(
+    name='AppQuickUtils',
+    domain='https://appquickutils.com',
+
+    # --- Datos obligatorios (LSSI art. 10 y RGPD). Rellénalos ANTES de subir los cambios. ---
+    titular='',          # nombre y apellidos (o razón social)
+    nif='',              # NIF/DNI
+    domicilio='',        # domicilio (calle, CP, ciudad)
+    email='',            # un correo que revises de verdad
+
+    adsense='ca-pub-8287913649516375',
+    updated='diciembre de 2026',
+)

@@ -12,6 +12,12 @@ for f in sorted(glob.glob('_build/content_*.py')):
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     T.update(m.T)
 
+_c = importlib.util.spec_from_file_location('config_sitio', '_build/config_sitio.py')
+_cfg = importlib.util.module_from_spec(_c); _c.loader.exec_module(_cfg)
+SITE = _cfg.SITE
+FIRMA = (f'Revisado por <a href="../../sobre-appquickutils/">{html.escape(SITE["titular"])}</a>' if SITE.get('titular')
+         else 'Revisado por el equipo de <a href="../../sobre-appquickutils/">AppQuickUtils</a>') + f' · actualizado en {SITE["updated"]}'
+
 # Páginas duplicadas -> página que se conserva
 REDIRECTS = {
     'media': 'calculadora-notas',
@@ -45,7 +51,7 @@ def render(slug, d, titles):
     out = []
     out.append('<section class="aq-rich-content aq-unique" id="aq-unique" aria-labelledby="aq-rich-title">')
     out.append(f'<div class="aq-rich-head"><span class="aq-info-kicker">{d.get("kicker","Guía")}</span>'
-               f'<h2 id="aq-rich-title">{d["h2"]}</h2>' + ''.join(f'<p>{para(p)}</p>' for p in d['intro']) + '</div>')
+               f'<h2 id="aq-rich-title">{d["h2"]}</h2><p class="aq-firma">{FIRMA}</p>' + ''.join(f'<p>{para(p)}</p>' for p in d['intro']) + '</div>')
     out.append('<div class="aq-rich-grid">')
     out.append(f'<article><h3>{d.get("how_title","Cómo funciona")}</h3>' + ''.join(f'<p>{para(p)}</p>' for p in d['how']) + '</article>')
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in d['ex'])
@@ -65,7 +71,7 @@ def render(slug, d, titles):
     out.append('</section>')
     return '\n'.join(out)
 
-STYLE = '<style id="aq-unique-style">.aq-ex-table{width:100%;border-collapse:collapse;margin:.4rem 0 .8rem;font-size:.95rem}.aq-ex-table th,.aq-ex-table td{border-bottom:1px solid #20364e;padding:.5rem .4rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.aq-ex-table th{color:#34d399;font-weight:700}.aq-unique code{background:#0f1c2e;border:1px solid #20364e;border-radius:6px;padding:.05rem .35rem;font-size:.9em}.aq-unique ul{padding-left:1.1rem;list-style:disc}.aq-unique li{margin:.35rem 0}.aq-rel a{color:#34d399}</style>'
+STYLE = '<style id="aq-unique-style">.aq-ex-table{width:100%;border-collapse:collapse;margin:.4rem 0 .8rem;font-size:.95rem}.aq-ex-table th,.aq-ex-table td{border-bottom:1px solid #20364e;padding:.5rem .4rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.aq-ex-table th{color:#34d399;font-weight:700}.aq-unique code{background:#0f1c2e;border:1px solid #20364e;border-radius:6px;padding:.05rem .35rem;font-size:.9em}.aq-unique ul{padding-left:1.1rem;list-style:disc}.aq-unique li{margin:.35rem 0}.aq-rel a{color:#34d399}.aq-firma{font-size:.85rem;color:#91a6ba;margin:.2rem 0 .8rem}.aq-firma a{color:#34d399}</style>'
 
 def redirect_page(target, title):
     url = f'https://appquickutils.com/herramientas/{target}/'
