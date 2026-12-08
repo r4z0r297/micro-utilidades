@@ -12,6 +12,13 @@ for f in sorted(glob.glob('_build/content_*.py')):
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     T.update(m.T)
 
+# Ampliación (diciembre de 2026): usos, ejemplo resuelto, limitaciones y más preguntas frecuentes
+A = {}
+for f in sorted(glob.glob('_build/ampliacion_*.py')):
+    spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    A.update(m.A)
+
 _c = importlib.util.spec_from_file_location('config_sitio', '_build/config_sitio.py')
 _cfg = importlib.util.module_from_spec(_c); _c.loader.exec_module(_cfg)
 SITE = _cfg.SITE
@@ -59,19 +66,27 @@ def render(slug, d, titles):
     out.append(f'<article class="aq-rich-example"><h3>{d.get("ex_title","Ejemplos")}</h3>'
                f'<table class="aq-ex-table"><thead><tr><th>{exh[0]}</th><th>{exh[1]}</th></tr></thead><tbody>{rows}</tbody></table>'
                + (f'<p>{d["ex_note"]}</p>' if d.get('ex_note') else '') + '</article>')
+    a = A.get(slug)
+    if a:
+        out.append('</div><div class="aq-rich-grid">')
+        out.append('<article><h3>Para qué se usa</h3><ul>' + ''.join(f'<li>{x}</li>' for x in a['u']) + '</ul></article>')
+        out.append(f'<article><h3>Ejemplo resuelto paso a paso</h3><p>{a["p"][0]}</p><ol class="aq-pasos">' + ''.join(f'<li>{x}</li>' for x in a['p'][1]) + '</ol></article>')
+        out.append('</div><div class="aq-rich-grid aq-rich-one">')
+        out.append('<article><h3>Limitaciones y cuándo no usarla</h3>' + ''.join(f'<p>{x}</p>' for x in a['l']) + '</article>')
     out.append('</div><div class="aq-rich-grid">')
     out.append(f'<article><h3>{d.get("tips_title","Consejos y errores habituales")}</h3><ul>' + ''.join(f'<li>{t}</li>' for t in d['tips']) + '</ul></article>')
     rel = ''.join(f'<li><a href="../{r}/">{esc(titles.get(r, r))}</a></li>' for r in d.get('rel', []) if r in titles)
     extra = ''.join(f'<li><a href="../../guias/{g}/">{esc(n)}</a></li>' for g, n in d.get('guides', []))
     out.append(f'<article><h3>Relacionado</h3><ul class="aq-rel">{rel}{extra}</ul></article>')
     out.append('</div>')
-    if d.get('faq'):
+    faq = list(d.get('faq', [])) + list((A.get(slug) or {}).get('f', []))
+    if faq:
         out.append('<div class="aq-rich-faq"><h3>Preguntas frecuentes</h3>' + ''.join(
-            f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in d['faq']) + '</div>')
+            f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>')
     out.append('</section>')
     return '\n'.join(out)
 
-STYLE = '<style id="aq-unique-style">.aq-ex-table{width:100%;border-collapse:collapse;margin:.4rem 0 .8rem;font-size:.95rem}.aq-ex-table th,.aq-ex-table td{border-bottom:1px solid #20364e;padding:.5rem .4rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.aq-ex-table th{color:#34d399;font-weight:700}.aq-unique code{background:#0f1c2e;border:1px solid #20364e;border-radius:6px;padding:.05rem .35rem;font-size:.9em}.aq-unique ul{padding-left:1.1rem;list-style:disc}.aq-unique li{margin:.35rem 0}.aq-rel a{color:#34d399}.aq-firma{font-size:.85rem;color:#91a6ba;margin:.2rem 0 .8rem}.aq-firma a{color:#34d399}</style>'
+STYLE = '<style id="aq-unique-style">.aq-ex-table{width:100%;border-collapse:collapse;margin:.4rem 0 .8rem;font-size:.95rem}.aq-ex-table th,.aq-ex-table td{border-bottom:1px solid #20364e;padding:.5rem .4rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.aq-ex-table th{color:#34d399;font-weight:700}.aq-unique code{background:#0f1c2e;border:1px solid #20364e;border-radius:6px;padding:.05rem .35rem;font-size:.9em}.aq-unique ul{padding-left:1.1rem;list-style:disc}.aq-unique li{margin:.35rem 0}.aq-rel a{color:#34d399}.aq-pasos{list-style:decimal;padding-left:1.3rem}.aq-pasos li{margin:.4rem 0}.aq-rich-one{grid-template-columns:1fr!important}.aq-firma{font-size:.85rem;color:#91a6ba;margin:.2rem 0 .8rem}.aq-firma a{color:#34d399}</style>'
 
 def redirect_page(target, title):
     url = f'https://appquickutils.com/herramientas/{target}/'
