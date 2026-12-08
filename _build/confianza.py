@@ -16,10 +16,10 @@ def write(p, s):
     os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
-FALTA = [c for c in ('titular', 'nif', 'email') if not S.get(c)]
+FALTA = [c for c in ('titular', 'nif', 'domicilio', 'email') if not S.get(c)]
 N = S['name']
 tit = E(S['titular'] or '[PENDIENTE: titular]'); nif = E(S['nif'] or '[PENDIENTE: NIF]')
-dom = E(S.get('domicilio') or ''); mail = E(S['email'] or '[PENDIENTE: correo]')
+dom = E(S.get('domicilio') or '[PENDIENTE: domicilio]'); mail = E(S['email'] or '[PENDIENTE: correo]')
 mail_a = f'<a href="mailto:{mail}">{mail}</a>' if S['email'] else mail
 GOOGLE_ADS = 'https://policies.google.com/technologies/ads?hl=es'
 GOOGLE_PRIV = 'https://policies.google.com/privacy?hl=es'
@@ -36,7 +36,7 @@ if 'href="https://fonts.googleapis.com' in texto_todas: externos_carga.append('l
 # ---------- Textos ----------
 AVISO = f'''{act}
 <h2>1. Datos del titular</h2><p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos del titular de esta web:</p>
-<ul><li><strong>Titular:</strong> {tit}</li><li><strong>NIF:</strong> {nif}</li>{f'<li><strong>Domicilio a efectos de notificaciones:</strong> {dom}</li>' if dom else ''}<li><strong>Correo electrónico:</strong> {mail_a}</li><li><strong>Sitio web:</strong> {E(S['domain'])}</li></ul>
+<ul><li><strong>Titular:</strong> {tit}</li><li><strong>NIF:</strong> {nif}</li><li><strong>Domicilio a efectos de notificaciones:</strong> {dom}</li><li><strong>Correo electrónico:</strong> {mail_a}</li><li><strong>Sitio web:</strong> {E(S['domain'])}</li></ul>
 <h2>2. Objeto</h2><p>{N} ofrece gratuitamente herramientas online (calculadoras, conversores, utilidades de texto, programación, redes, PDF e imágenes) y guías que explican cómo usarlas y cómo comprobar sus resultados. El uso de la web implica la aceptación de las <a href="../terminos/">condiciones de uso</a>.</p>
 <h2>3. Publicidad</h2><p>Esta web se financia con anuncios de Google AdSense. Los anuncios se muestran claramente separados del contenido y su contenido es responsabilidad de cada anunciante. Puedes consultar cómo usa Google los datos en su <a href="{GOOGLE_ADS}" target="_blank" rel="noopener">información sobre publicidad</a>.</p>
 <h2>4. Propiedad intelectual</h2><p>Los textos, las guías, el diseño y el código propio de esta web pertenecen al titular. Las herramientas utilizan bibliotecas de código abierto de terceros, cada una con su licencia: pdf.js (Apache 2.0), pdf-lib (MIT), jsPDF (MIT), Transformers.js (Apache 2.0), qrcode-generator (MIT), Tailwind CSS (MIT), Font Awesome Free (iconos CC BY 4.0, fuentes SIL OFL, código MIT) y la tipografía Inter (SIL OFL).</p>
@@ -46,7 +46,7 @@ AVISO = f'''{act}
 ext_txt = ('<li><strong>Recursos que se cargan al abrir las páginas:</strong> para mostrar la web se cargan ' + ', '.join(externos_carga) +
            '. Esos proveedores reciben tu dirección IP y datos técnicos del navegador, como ocurre al visitar cualquier web. Base legal: interés legítimo en mostrar la web correctamente (art. 6.1.f RGPD).</li>') if externos_carga else ''
 PRIV = f'''{act}
-<h2>1. Responsable del tratamiento</h2><p>{tit} · NIF {nif}{f' · {dom}' if dom else ''} · {mail_a}.</p>
+<h2>1. Responsable del tratamiento</h2><p>{tit} · NIF {nif} · {dom} · {mail_a}.</p>
 <h2>2. Tus archivos y textos no salen de tu dispositivo</h2><p>Las herramientas de {N} funcionan <strong>dentro de tu navegador</strong>: los textos que escribes y los archivos que eliges (PDF, imágenes, audio…) se procesan en tu propio dispositivo y <strong>no se envían a ningún servidor nuestro</strong>. No hay registro de usuarios, ni formularios, ni comentarios, ni herramientas de analítica.</p>
 <h2>3. Qué datos se tratan</h2><ul>
 <li><strong>Correos que nos envíes:</strong> tu dirección y el contenido del mensaje, para responderte. Base legal: tu consentimiento al escribirnos (art. 6.1.a RGPD). Se conservan el tiempo necesario para atender la consulta.</li>

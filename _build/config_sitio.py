@@ -4,10 +4,10 @@ SITE = dict(
     name='AppQuickUtils',
     domain='https://appquickutils.com',
 
-    # --- Datos del titular (LSSI art. 10 y RGPD). Titular, NIF y correo: rellénalos ANTES de subir los cambios. ---
+    # --- Datos del titular (LSSI art. 10 y RGPD). Rellénalos TODOS antes de subir los cambios. ---
     titular='',          # nombre y apellidos (o razón social)
     nif='',              # NIF/DNI
-    domicilio='',        # opcional por ahora: domicilio a efectos de notificaciones (p. ej. un domicilio virtual)
+    domicilio='',        # domicilio a efectos de notificaciones (puede ser un domicilio virtual)
     email='',            # un correo que revises de verdad
 
     adsense='ca-pub-8287913649516375',
