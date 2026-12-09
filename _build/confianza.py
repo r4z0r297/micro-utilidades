@@ -18,9 +18,11 @@ def write(p, s):
 
 FALTA = [c for c in ('titular', 'nif', 'domicilio', 'email') if not S.get(c)]
 N = S['name']
-tit = E(S['titular'] or '[PENDIENTE: titular]'); nif = E(S['nif'] or '[PENDIENTE: NIF]')
-dom = E(S.get('domicilio') or '[PENDIENTE: domicilio]'); mail = E(S['email'] or '[PENDIENTE: correo]')
-mail_a = f'<a href="mailto:{mail}">{mail}</a>' if S['email'] else mail
+# Los datos que falten no se muestran (sin «[PENDIENTE]»). Antes de volver a pedir AdSense deben estar TODOS.
+tit = E(S['titular'] or ''); nif = E(S['nif'] or ''); dom = E(S.get('domicilio') or ''); mail = E(S['email'] or '')
+mail_a = f'<a href="mailto:{mail}">{mail}</a>' if mail else ''
+HAY_CONTACTO = bool(mail)
+li = lambda etq, v: f'<li><strong>{etq}:</strong> {v}</li>' if v else ''
 GOOGLE_ADS = 'https://policies.google.com/technologies/ads?hl=es'
 GOOGLE_PRIV = 'https://policies.google.com/privacy?hl=es'
 act = f'<p class="text-slate-400">Última actualización: {S["updated"]}.</p>'
@@ -36,7 +38,7 @@ if 'href="https://fonts.googleapis.com' in texto_todas: externos_carga.append('l
 # ---------- Textos ----------
 AVISO = f'''{act}
 <h2>1. Datos del titular</h2><p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos del titular de esta web:</p>
-<ul><li><strong>Titular:</strong> {tit}</li><li><strong>NIF:</strong> {nif}</li><li><strong>Domicilio a efectos de notificaciones:</strong> {dom}</li><li><strong>Correo electrónico:</strong> {mail_a}</li><li><strong>Sitio web:</strong> {E(S['domain'])}</li></ul>
+<ul>{li('Titular', tit)}{li('NIF', nif)}{li('Domicilio a efectos de notificaciones', dom)}{li('Correo electrónico', mail_a)}<li><strong>Sitio web:</strong> {E(S['domain'])}</li></ul>
 <h2>2. Objeto</h2><p>{N} ofrece gratuitamente herramientas online (calculadoras, conversores, utilidades de texto, programación, redes, PDF e imágenes) y guías que explican cómo usarlas y cómo comprobar sus resultados. El uso de la web implica la aceptación de las <a href="../terminos/">condiciones de uso</a>.</p>
 <h2>3. Publicidad</h2><p>Esta web se financia con anuncios de Google AdSense. Los anuncios se muestran claramente separados del contenido y su contenido es responsabilidad de cada anunciante. Puedes consultar cómo usa Google los datos en su <a href="{GOOGLE_ADS}" target="_blank" rel="noopener">información sobre publicidad</a>.</p>
 <h2>4. Propiedad intelectual</h2><p>Los textos, las guías, el diseño y el código propio de esta web pertenecen al titular. Las herramientas utilizan bibliotecas de código abierto de terceros, cada una con su licencia: pdf.js (Apache 2.0), pdf-lib (MIT), jsPDF (MIT), Transformers.js (Apache 2.0), qrcode-generator (MIT), Tailwind CSS (MIT), Font Awesome Free (iconos CC BY 4.0, fuentes SIL OFL, código MIT) y la tipografía Inter (SIL OFL).</p>
@@ -46,7 +48,7 @@ AVISO = f'''{act}
 ext_txt = ('<li><strong>Recursos que se cargan al abrir las páginas:</strong> para mostrar la web se cargan ' + ', '.join(externos_carga) +
            '. Esos proveedores reciben tu dirección IP y datos técnicos del navegador, como ocurre al visitar cualquier web. Base legal: interés legítimo en mostrar la web correctamente (art. 6.1.f RGPD).</li>') if externos_carga else ''
 PRIV = f'''{act}
-<h2>1. Responsable del tratamiento</h2><p>{tit} · NIF {nif} · {dom} · {mail_a}.</p>
+<h2>1. Responsable del tratamiento</h2><p>{' · '.join(x for x in [tit or f'El titular de {N}', f'NIF {nif}' if nif else '', dom, mail_a] if x)}.</p>
 <h2>2. Tus archivos y textos no salen de tu dispositivo</h2><p>Las herramientas de {N} funcionan <strong>dentro de tu navegador</strong>: los textos que escribes y los archivos que eliges (PDF, imágenes, audio…) se procesan en tu propio dispositivo y <strong>no se envían a ningún servidor nuestro</strong>. No hay registro de usuarios, ni formularios, ni comentarios, ni herramientas de analítica.</p>
 <h2>3. Qué datos se tratan</h2><ul>
 <li><strong>Correos que nos envíes:</strong> tu dirección y el contenido del mensaje, para responderte. Base legal: tu consentimiento al escribirnos (art. 6.1.a RGPD). Se conservan el tiempo necesario para atender la consulta.</li>
@@ -55,7 +57,7 @@ PRIV = f'''{act}
 <li><strong>Bibliotecas que descargan algunas herramientas al usarlas:</strong> las herramientas de PDF descargan sus bibliotecas desde jsDelivr y cdnjs, y la herramienta de audio a texto descarga además un modelo de reconocimiento de voz desde Hugging Face. Solo ocurre si usas esas herramientas. Esos servidores reciben tu dirección IP y datos técnicos, pero <strong>no tus archivos</strong>, que se procesan en tu dispositivo.</li>
 <li><strong>Publicidad de Google AdSense:</strong> Google, como responsable independiente, puede usar cookies e identificadores del dispositivo para mostrar anuncios, medir su rendimiento y, si lo aceptas, personalizarlos. Base legal: tu consentimiento, que se pide con la plataforma de consentimiento certificada de Google antes de instalar cookies publicitarias (art. 6.1.a RGPD). Puedes retirarlo en cualquier momento desde la <a href="../cookies/">política de cookies</a>. Más información en la <a href="{GOOGLE_PRIV}" target="_blank" rel="noopener">política de privacidad de Google</a>.</li></ul>
 <h2>4. Destinatarios</h2><p>No vendemos ni cedemos datos a terceros salvo obligación legal. Los proveedores citados actúan según lo indicado en el apartado anterior.</p>
-<h2>5. Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a {mail_a}. Si consideras que no se han atendido correctamente, puedes reclamar ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>'''
+<h2>5. Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad {('escribiendo a ' + mail_a) if mail_a else 'dirigiéndote al titular de la web'}. Si consideras que no se han atendido correctamente, puedes reclamar ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>'''
 
 COOKIES = f'''{act}
 <h2>¿Usa cookies esta web?</h2><p>{N} <strong>no instala cookies propias</strong> ni guarda datos en tu navegador. Para financiarse muestra anuncios de <strong>Google AdSense</strong>, que puede usar cookies de terceros. <strong>Antes de instalar cualquier cookie publicitaria se te pide el consentimiento</strong> con la plataforma de gestión del consentimiento de Google, certificada según el marco TCF de IAB Europe, que permite aceptar, rechazar o configurar con la misma facilidad. Si rechazas, Google puede mostrar anuncios no personalizados con cookies limitadas a fines técnicos y de prevención del fraude.</p>
@@ -73,7 +75,7 @@ TERMINOS = f'''{act}
 <h2>2. Resultados orientativos</h2><p>Las herramientas y guías se revisan con ejemplos comprobados, pero pueden contener errores y no sustituyen a la documentación oficial, a un profesional ni a las normas de evaluación de tu centro de estudios. <strong>Comprueba los resultados importantes</strong> antes de usarlos (cálculos de red, conversiones, notas, documentos…).</p>
 <h2>3. Tus datos y archivos</h2><p>Los textos y archivos que usas en las herramientas se procesan en tu navegador y no se suben a nuestros servidores. Aun así, te recomendamos no introducir contraseñas, claves privadas ni datos sensibles que la tarea no necesite. Más detalles en la <a href="../privacidad/">política de privacidad</a>.</p>
 <h2>4. Responsabilidad</h2><p>El titular no se hace responsable de los daños derivados de un uso indebido de las herramientas ni de decisiones tomadas únicamente a partir de sus resultados. La web puede cambiar, mejorar o retirar herramientas en cualquier momento.</p>
-<h2>5. Contacto</h2><p>Para cualquier duda sobre estas condiciones, escribe a {mail_a} o visita la página de <a href="../contacto/">contacto</a>. Los datos del titular están en el <a href="../aviso-legal/">aviso legal</a>.</p>'''
+<h2>5. Contacto</h2><p>Para cualquier duda sobre estas condiciones, {('escribe a ' + mail_a + ' o visita la página de <a href="../contacto/">contacto</a>.') if mail_a else 'dirígete al titular de la web.'} Los datos del titular están en el <a href="../aviso-legal/">aviso legal</a>.</p>'''
 
 CONTACTO = f'''<p>¿Una herramienta da un resultado incorrecto, has encontrado un error en una guía o echas en falta alguna utilidad? Escríbenos:</p>
 <p style="font-size:1.25rem;margin:1.2rem 0"><strong>Correo: {mail_a}</strong></p>
@@ -99,6 +101,11 @@ LEGAL_CSS = ('<style id="aq-legal-style">.aq-legal-text{max-width:860px;font-siz
              '.aq-legal-text table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}.aq-legal-text th,.aq-legal-text td{border-bottom:1px solid #20364e;padding:.55rem .5rem;text-align:left;vertical-align:top}'
              '.aq-legal-text th{color:#34d399}.aq-btn-cookies{background:#34d399;color:#04121f;font-weight:800;border-radius:12px;padding:.7rem 1.1rem}</style>')
 
+if not HAY_CONTACTO:
+    PAGINAS.pop('contacto', None)
+    import shutil
+    if os.path.isdir('contacto'): shutil.rmtree('contacto')
+
 # ---------- Generar las páginas a partir de la plantilla de una página legal ----------
 plantilla = read('privacidad/index.html')
 for slug, (kicker, h1, desc, cuerpo) in PAGINAS.items():
@@ -122,9 +129,14 @@ for slug, (kicker, h1, desc, cuerpo) in PAGINAS.items():
 # ---------- Pie de página: añadir Contacto y Aviso legal en todas las páginas ----------
 cambios_pie = 0
 for p in todas + [f'{x}/index.html' for x in PAGINAS]:
+    if not os.path.exists(p): continue
     s = read(p); o = s
     s = re.sub(r'<a href="([./]*)terminos/">Términos</a>(</div></div><div class="aq-footer-bottom">)',
-               lambda m: f'<a href="{m.group(1)}terminos/">Términos</a><a href="{m.group(1)}aviso-legal/">Aviso legal</a><a href="{m.group(1)}contacto/">Contacto</a>{m.group(2)}', s)
+               lambda m: f'<a href="{m.group(1)}terminos/">Términos</a><a href="{m.group(1)}aviso-legal/">Aviso legal</a>' + (f'<a href="{m.group(1)}contacto/">Contacto</a>' if HAY_CONTACTO else '') + m.group(2), s)
+    if HAY_CONTACTO and 'contacto/">Contacto</a>' not in s:
+        s = re.sub(r'(<a href="([./]*)aviso-legal/">Aviso legal</a>)(</div></div><div class="aq-footer-bottom">)', lambda m: f'{m.group(1)}<a href="{m.group(2)}contacto/">Contacto</a>{m.group(3)}', s)
+    if not HAY_CONTACTO:
+        s = re.sub(r'<a href="[./]*contacto/">Contacto</a>', '', s)
     if s != o: write(p, s); cambios_pie += 1
 
 # ---------- Autoría en las guías ----------
@@ -141,12 +153,14 @@ p = 'sobre-appquickutils/index.html'; s = read(p)
 s = re.sub(r'<article data-aq="quien">.*?</article>', '', s, flags=re.S)
 quien = (f'<article data-aq="quien"><h2>Quién está detrás</h2><p>{N} es un proyecto personal e independiente' + (f' de <strong>{E(S["titular"])}</strong>' if S['titular'] else '') +
          '. Las herramientas se programan y se prueban con casos resueltos a mano, y las guías se escriben para explicar el procedimiento, no solo el resultado.</p>'
-         f'<p>Si encuentras un error o quieres proponer una herramienta, escríbenos a {mail_a} o visita la página de <a href="../contacto/">contacto</a>. Los datos del titular están en el <a href="../aviso-legal/">aviso legal</a>.</p></article>')
+         + (f'<p>Si encuentras un error o quieres proponer una herramienta, escríbenos a {mail_a} o visita la página de <a href="../contacto/">contacto</a>. ' if mail_a else '<p>') + 'Los datos del titular están en el <a href="../aviso-legal/">aviso legal</a>.</p></article>')
 s = s.replace('<div class="aq-about-grid">', '<div class="aq-about-grid">' + quien, 1)
 write(p, s)
 
 # ---------- Sitemap ----------
 p = 'sitemap.xml'; s = read(p)
+if not HAY_CONTACTO:
+    s = re.sub(r'\s*<url><loc>[^<]*/contacto/</loc>.*?</url>', '', s)
 for slug in PAGINAS:
     loc = f"{S['domain']}/{slug}/"
     if loc not in s:
@@ -157,4 +171,4 @@ print(f'Páginas legales y de contacto: {len(PAGINAS)} · pies actualizados: {ca
 if externos_carga: print('Recursos externos al cargar las páginas (se citan en la privacidad):', '; '.join(externos_carga))
 if FALTA:
     print('\nAVISO: FALTAN DATOS en _build/config_sitio.py:', ', '.join(FALTA))
-    print('   Las páginas muestran [PENDIENTE]. NO subas los cambios hasta rellenarlos y volver a ejecutar este script.')
+    print('   Los datos que faltan no se muestran. Sin correo no hay página de contacto. Rellénalos TODOS antes de volver a pedir AdSense.')
