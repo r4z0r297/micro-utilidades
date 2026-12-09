@@ -1,0 +1,12 @@
+/* Cabecera idéntica en todas las páginas. Se carga la última para imponerse a los estilos antiguos de cada tipo de página. */
+html{overflow-y:scroll!important;overflow-x:clip!important}
+html body{margin:0!important;overflow-y:visible!important;overflow-x:clip!important}
+html body header.aq-header{position:sticky!important;top:0!important;z-index:60!important;background:rgba(7,13,23,.96)!important;border-bottom:1px solid rgba(29,48,68,.9)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;line-height:1.55!important}
+html body header.aq-header .aq-nav-wrap{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:28px!important;min-height:68px!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;margin:0!important;padding:10px clamp(16px,3vw,48px)!important;line-height:1.55!important;color:#f5f7fa!important}
+html body header.aq-header .aq-brand{display:inline-flex!important;align-items:center!important;gap:10px!important;line-height:1.55!important;flex-shrink:0}
+html body header.aq-header .aq-brand-mark{font-size:17px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+html body header.aq-header nav a{font-size:.84rem!important;font-weight:700!important;line-height:1.55!important;letter-spacing:normal!important;color:#aebdcd!important}
+html body header.aq-header nav a[aria-current="page"],html body header.aq-header nav a:hover{color:#63e6c7!important}
+html body header.aq-header .aq-menu-btn{font-size:16px!important;line-height:1!important}
+/* Ninguna página más ancha que la pantalla (antes, en móvil, el padding se sumaba al 100% de ancho). */
+html body main{box-sizing:border-box!important;max-width:100%!important}
